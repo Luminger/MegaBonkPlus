@@ -16,6 +16,7 @@ public class ControllerRouter
 {
     private readonly Dictionary<string, (MethodInfo method, object controller)> _getRoutes = new();
     private readonly Dictionary<string, (MethodInfo method, object controller)> _postRoutes = new();
+    private readonly Dictionary<string, (MethodInfo method, object controller)> _deleteRoutes = new();
 
     public void RegisterControllers(params object[] controllers)
     {
@@ -46,6 +47,14 @@ public class ControllerRouter
                 _postRoutes[fullPath] = (method, controller);
                 ModLogger.LogDebug($"  [POST] {fullPath} → {type.Name}.{method.Name}");
             }
+
+            var deleteAttribute = method.GetCustomAttribute<HttpDeleteAttribute>();
+            if (deleteAttribute != null)
+            {
+                var fullPath = CombinePaths(basePath, deleteAttribute.Route);
+                _deleteRoutes[fullPath] = (method, controller);
+                ModLogger.LogDebug($"  [DELETE] {fullPath} → {type.Name}.{method.Name}");
+            }
         }
     }
 
@@ -66,6 +75,12 @@ public class ControllerRouter
             {
                 var payload = ReadJsonPayload(context);
                 InvokeController(context, postRoute.method, postRoute.controller, payload);
+                return true;
+            }
+
+            if (method == "DELETE" && _deleteRoutes.TryGetValue(path, out var deleteRoute))
+            {
+                InvokeController(context, deleteRoute.method, deleteRoute.controller, null);
                 return true;
             }
         }

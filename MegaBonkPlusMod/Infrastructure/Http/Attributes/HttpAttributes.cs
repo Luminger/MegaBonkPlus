@@ -24,6 +24,17 @@ public class HttpPostAttribute : Attribute
     public string Route { get; }
 }
 
+[AttributeUsage(AttributeTargets.Method)]
+public class HttpDeleteAttribute : Attribute
+{
+    public HttpDeleteAttribute(string route)
+    {
+        Route = route;
+    }
+
+    public string Route { get; }
+}
+
 [AttributeUsage(AttributeTargets.Class)]
 public class ApiControllerAttribute : Attribute
 {
