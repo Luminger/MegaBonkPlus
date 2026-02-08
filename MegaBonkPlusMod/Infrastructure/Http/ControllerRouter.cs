@@ -106,6 +106,14 @@ public class ControllerRouter
                 result = method.Invoke(controller, null);
             else if (parameters.Length == 1 && parameters[0].ParameterType == typeof(JsonElement))
                 result = method.Invoke(controller, new object[] { payload ?? default(JsonElement) });
+            else if (parameters.Length == 1 && parameters[0].ParameterType == typeof(string))
+            {
+                // Handle query string parameter
+                var queryString = context.Request.QueryString;
+                var paramName = parameters[0].Name;
+                var paramValue = queryString[paramName];
+                result = method.Invoke(controller, new object[] { paramValue });
+            }
             else
                 throw new InvalidOperationException($"Unsupported method signature: {method.Name}");
 
