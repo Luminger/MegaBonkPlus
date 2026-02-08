@@ -112,6 +112,10 @@ public class ControllerRouter
                 var queryString = context.Request.QueryString;
                 var paramName = parameters[0].Name;
                 var paramValue = queryString[paramName];
+                if (paramValue == null)
+                {
+                    throw new ArgumentException($"Required query parameter '{paramName}' is missing");
+                }
                 result = method.Invoke(controller, new object[] { paramValue });
             }
             else

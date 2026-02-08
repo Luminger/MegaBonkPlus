@@ -248,8 +248,29 @@ namespace MegaBonkPlusMod.Core
 
         private static string GetPresetPath(string presetName)
         {
+            // Remove any path separators or invalid characters
             var safeFileName = string.Concat(presetName.Split(Path.GetInvalidFileNameChars()));
-            return Path.Combine(_presetsFolder, $"{safeFileName}.json");
+            
+            // Additional security: ensure the filename doesn't contain path separators
+            safeFileName = safeFileName.Replace("/", "").Replace("\\", "");
+            
+            if (string.IsNullOrWhiteSpace(safeFileName))
+            {
+                throw new ArgumentException("Invalid preset name");
+            }
+            
+            var filePath = Path.Combine(_presetsFolder, $"{safeFileName}.json");
+            
+            // Verify the resolved path is within the presets folder
+            var fullPath = Path.GetFullPath(filePath);
+            var fullPresetsFolder = Path.GetFullPath(_presetsFolder);
+            
+            if (!fullPath.StartsWith(fullPresetsFolder, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException("Invalid preset name: path traversal detected");
+            }
+            
+            return filePath;
         }
     }
 }
