@@ -9,6 +9,7 @@ import {setupAutoRestarter} from './features/items/autoRestarter.js';
 import {setupHotkeys} from './features/hotkeys/hotkeyManager.js';
 import {setupWeaponActions} from './features/inventory/weaponActions.js';
 import {setupCheatActions} from "./features/cheats/cheatsActions.js";
+import {setupPresetManager} from './features/presets/presetManager.js';
 
 async function initializeApp() {
     console.log('Initializing MegaBonkPlus Frontend...');
@@ -25,6 +26,7 @@ async function initializeApp() {
     setupAutoRestarter(allItems);
     setupHotkeys(allItems);
     setupWeaponActions();
+    setupPresetManager();
     setupCheatActions();
 
     setupDashboard();
