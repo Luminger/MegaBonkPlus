@@ -1,0 +1,147 @@
+.preset-manager-card {
+    min-height: 200px;
+}
+
+.preset-module {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.preset-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.preset-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preset-title-group h3 {
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.preset-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.preset-list-container {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+.preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.preset-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.preset-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-dark);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.preset-item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px rgba(0, 188, 212, 0.1);
+}
+
+.preset-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.preset-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.preset-details {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.preset-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.preset-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.preset-load-btn {
+    background: var(--accent);
+    color: white;
+}
+
+.preset-load-btn:hover {
+    background: #00acc1;
+    transform: translateY(-1px);
+}
+
+.preset-delete-btn {
+    background: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+.preset-delete-btn:hover {
+    background: rgba(244, 67, 54, 0.2);
+    border-color: #f44336;
+}
+
+.preset-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .preset-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .preset-actions {
+        width: 100%;
+    }
+
+    .preset-btn {
+        flex: 1;
+    }
+}

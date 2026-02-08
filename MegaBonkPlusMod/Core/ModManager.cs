@@ -58,7 +58,8 @@ public class ModManager : MonoBehaviour
             new TrackerController(_trackerRegistry.TrackersDictionary),
             new MinimapController(minimapStreamer),
             new GameStateController(),
-            new InventoryController()
+            new InventoryController(),
+            new PresetController()
         );
 
         _server = new HttpServer(controllerRouter);
